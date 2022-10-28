@@ -1,11 +1,9 @@
-# General use
-
 You basically have two options, with a lot of flexibility between them;
 
 - Transform an XML document directly to DOCX format
 - Use components to compose a DOCX file in another way
 
-## Transform an XML document directly to DOCX format
+# Transform an XML document directly to DOCX format
 
 The simplest example of this is as follows:
 
