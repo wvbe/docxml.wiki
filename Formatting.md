@@ -76,8 +76,6 @@ The styles object is a union discriminating on the `type` property. The folling 
 {
     type: 'table';
     basedOn?: string;
-    paragraph?: null;
-    text?: null;
     table?: TableProperties;
 }
 ```
