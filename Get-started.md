@@ -66,7 +66,7 @@ The JSX function provides a few conveniences:
   - Split or unwrap contents if it was illegally nested
 - Await asynchronous child components
 
-[Deno](https://deno.land) supports JSX out of the box -- Make sure to name your file with the `.tsx` extension and put the `/** @jsx` comment at the top of your file:
+[Deno](https://deno.land) supports JSX out of the box -- Make sure to name your file with the `.tsx` extension and put the `@jsx` doclet at the top of your file:
 
 ```ts
 /** @jsx Docx.jsx **/
@@ -165,4 +165,18 @@ The entire list of context that is passed into your template function is as foll
 - **`traverse(xPathQuery?: string) => RuleResult`**<br />A function with which you can select and render the next part of the document wherever you like.
 - **`node: Node`**<br />The XML node that matched the XPath selector for this rule. Often you are dealing with elements, but rendering rules can apply to text nodes, document nodes, XML comments, processing instructions and so on too!
 - **`document: OfficeDocument`**<br />The instance of the OOXML document that is being worked on. This instance correlates with `word/document.xml` (in the eventual OOXML archive), and via the relationships of it you can reach helper classes to deal with (custom) styles, comments, change tracking and more.
+
+You can pass in additional context if you like;
+
+```ts
+const doc = new Docx<{ publicationTime: Date }>();
+
+docx.withXmlRule('self::meta', ({ publicationTime }) => (
+    <Paragraph>{publicationTime.toString()}</Paragraph>
+));
+
+docx.withXml('<test><meta /></test>', {
+    publicationTime: new Date()
+});
+```
 
