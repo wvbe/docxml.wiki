@@ -105,7 +105,7 @@ new Paragraph(
 
 Be mindful that this API is less forgiving than JSX, because it does not attempt fixes in case you're nesting components in an invalid way. However, if you're using TypeScript your IDE should warn you in case you're putting a component where it doesn't belong.
 
-## XML rendering rules
+## Rendering XML
 
 The simplest example of building an XML-to-DOCX transformation is as follows:
 
