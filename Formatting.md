@@ -51,10 +51,35 @@ doc.document.set(
 );
 ```
 
-The `type` property of this style object determines the shape of the rest of that object;
+The styles object is a union discriminating on the `type` property. The folling shapes are accepted:
 
-- `paragraph` for `ParagraphProperties`
-- `character` for `TextProperties`
-- `table` for `TableProperties`
+```ts
+{
+    type: 'paragraph';
+    basedOn?: string;
+    // The paragraph and pilcrow symbol:
+    paragraph?: ParagraphProperties & TextProperties;
+    // Text inside the paragraph:
+    text?: TextProperties;
+}
+```
+
+```ts
+{
+    type: 'character';
+    basedOn?: string;
+    text?: TextProperties;
+}
+```
+
+```ts
+{
+    type: 'table';
+    basedOn?: string;
+    paragraph?: null;
+    text?: null;
+    table?: TableProperties;
+}
+```
 
 Styles work very well with XML rendering, since often certain elements or attributes map directly to one of your custom styles.
