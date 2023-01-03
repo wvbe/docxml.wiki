@@ -1,4 +1,4 @@
-# List numbering
+## List numbering
 
 Like OOXML, list numbering is a property on each paragraph that represents a list item. Unlike HTML, there is no tag or component for the list itself.
 
@@ -24,3 +24,17 @@ api.document.set(
 ```
 
 To reset numbering across lists you must create a whole new abstract numbering, and a new numbering instance, and then reference that from your new list. Counterintuitive as it is, this is what MS Word does too. Reusing abstract numbering across distinct lists is an improvement that `docxml` could make in the future.
+
+## Sections
+
+Sections can be used to determine page size and a few other things. Unlike OOXML itself, in `docxml` sections are components that wrap the section component;
+
+```tsx
+Docx.fromJsx(
+  <Section pageWidth={cm(20)} pageHeight={cm(20)}>
+    <Paragraph>
+      <Text>This is a square page</Text>
+    </Paragraph>
+  </Section>
+)
+```
