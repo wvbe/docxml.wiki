@@ -27,7 +27,7 @@ To reset numbering across lists you must create a whole new abstract numbering, 
 
 ## Sections
 
-Sections can be used to determine page size and a few other things. Unlike OOXML itself, in `docxml` sections are components that wrap the section component;
+Sections can be used to determine page size and a few other things. Unlike the actual OOXML structure itself, in `docxml` sections are components that wrap the section contents. Their use is entirely optional.
 
 ```tsx
 Docx.fromJsx(
