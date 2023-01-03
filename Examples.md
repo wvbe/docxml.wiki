@@ -28,7 +28,7 @@ await Docx
         </Cell>
       </Row>
       <Row>
-        <Cell rowSpan={3}>
+        <Cell rowSpan={2}>
           <Paragraph>King Geedorah</Paragraph>
         </Cell>
         <Cell>
