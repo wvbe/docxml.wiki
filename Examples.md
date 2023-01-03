@@ -4,7 +4,7 @@ Tables consist of `Table`, `Row` and `Cell` components. Cells can have paragraph
 
 ```tsx
 /** @jsx Docx.jsx */
-import Docx, { Cell, cm, pt, Paragraph, Row, Table } from '../mod.ts';
+import Docx, { Cell, cm, pt, Paragraph, Row, Table } from 'docxml';
 
 await Docx
   .fromJsx(
@@ -47,6 +47,30 @@ await Docx
 
 The `Table` and `Cell` component each have props to control borders on them, column widths, or colspans/rowspans. try to make rectangular tables only, meaning that you shouldn't have too few or too many cells on any given row.
 
+## Images
+
+Images can be inserted using the `Image` component. Be sure to always nest them inside `Text`, a requirement inherited from OOXML. The most important property is `data`, a `UInt8Array` of image data. `docxml` will use whatever `width` and `height` you pass in, so make sure they are proportional to the original image dimensions, or at least something you're happy with.
+
+```tsx
+/** @jsx Docx.jsx */
+import Docx, { cm, Image, Paragraph, Text } from 'docxml';
+
+await Docx
+  .fromJsx(
+    <Paragraph>
+      <Text>
+        <Image
+          data={Deno.readFile('test/spacekees.jpeg')}
+          width={cm(16)}
+          height={cm(16)}
+          title="Title"
+          alt="Description"
+        />
+      </Text>
+    </Paragraph>,
+    )
+  .toFile('images.docx');
+```
 
 ## List numbering
 
