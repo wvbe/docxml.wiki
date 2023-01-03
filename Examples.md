@@ -5,6 +5,9 @@ Like OOXML, list numbering is a property on each paragraph that represents a lis
 To use numbering, first ensure that there is a numbering style, and then reference it from a paragraph;
 
 ```tsx
+/** @jsx Docx.jsx */
+import Docx, { Paragraph, Text } from 'docxml';
+
 const docx = Docx.fromNothing();
 
 const numbering = docx.document.numbering.add({
@@ -16,11 +19,13 @@ const numbering = docx.document.numbering.add({
   ],
 });
 
-api.document.set(
+docx.document.set(
   <Paragraph listItem={{ numbering, depth: 0 }}>
     <Text>This is a list item on the first level</Text>
   </Paragraph>
 );
+
+await docx.toFile('list-item.docx')
 ```
 
 To reset numbering across lists you must create a whole new abstract numbering, and a new numbering instance, and then reference that from your new list. Counterintuitive as it is, this is what MS Word does too. Reusing abstract numbering across distinct lists is an improvement that `docxml` could make in the future.
@@ -31,10 +36,9 @@ Sections can be used to determine page size and a few other things. Unlike the a
 
 ```tsx
 /** @jsx Docx.jsx */
+import Docx, { cm, Paragraph, Section, Text } from 'docxml';
 
-import Docx, { cm, Paragraph, Section, Text } from 'https://deno.land/x/docxml/mod.ts';
-
-Docx
+await Docx
   .fromJsx(
     <Section pageWidth={cm(20)} pageHeight={cm(20)}>
       <Paragraph>
