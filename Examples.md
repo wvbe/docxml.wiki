@@ -23,21 +23,4 @@ api.document.set(
 );
 ```
 
-In the above code example `docx.document.numbering.add()` was used to create a new abstract numbering style and immediately reference it from a concrete numbering style. This action could be split up in order to reuse the abstract numbering definition;
-
-```ts
-// …
-
-const abstract = docx.document.numbering.addAbstract({
-  type: 'hybridMultilevel',
-  levels: [
-     { alignment: 'left', format: 'lowerLetter', start: 1, text: '(%1)' },
-     { alignment: 'left', format: 'decimal', start: 1, text: '%1.' },
-     // More of these objects for each list level
-  ],
-});
-
-const numbering = docx.document.numbering.add(abstract);
-
-//…
-```
+To reset numbering across lists you must create a whole new abstract numbering, and a new numbering instance, and then reference that from your new list. Counterintuitive as it is, this is what MS Word does too. Reusing abstract numbering across distinct lists is an improvement that `docxml` could make in the future.
