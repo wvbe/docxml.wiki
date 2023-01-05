@@ -157,7 +157,7 @@ await docx.toFile('comments.docx');
 
 The `docx.document.comments.add` function then returns a new unique identifier that you can use in any of the components that relate the comment to a specific place in the document. Be careful to use `<Comment>` and optionally `<CommentRangeStart>` and `<CommentRangeEnd>` for every comment exactly _once_ -- more will result in MS Word refusing to open the file.
 
-## Page headers & footers
+## Headers & footers
 
 Page headers and footers can be inserted by creating instances of them first, and then referencing in a `<Section>` component.
 
