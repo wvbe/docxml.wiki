@@ -80,15 +80,15 @@ To use numbering, first ensure that there is a numbering style, and then referen
 
 ```tsx
 /** @jsx Docx.jsx */
-import Docx, { Paragraph, Text } from 'docxml';
+import Docx, { Paragraph, Text, cm } from 'docxml';
 
 const docx = Docx.fromNothing();
 
 const numbering = docx.document.numbering.add({
   type: 'hybridMultilevel',
   levels: [
-     { alignment: 'left', format: 'lowerLetter', start: 1, text: '(%1)' },
-     { alignment: 'left', format: 'decimal', start: 1, text: '%1.' },
+     { alignment: 'left', format: 'lowerLetter', start: 1, affix: '(%1)' },
+     { alignment: 'left', format: 'decimal', start: 1, affix: '%1.', paragraph: { indentation: { left: cm(3) } } },
      // More of these objects for each list level
   ],
 });
