@@ -17,7 +17,7 @@ Create file `.babelrc`:
 
 Create a JavaScript file using `docxml`, call it `index.js` or whatever:
 
-```js
+```jsx
 const { default: Docx, jsx, Paragraph } = require('docxml');
 
 Docx.fromJsx(
