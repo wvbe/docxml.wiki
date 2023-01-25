@@ -1,4 +1,4 @@
-All examples on this page can be written in vanilla JS, but it's less fun that way.
+All examples on this page can be written in vanilla JS, but for purposes of these examples I found JSX prettier.
 
 ## Tables
 
