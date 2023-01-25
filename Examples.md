@@ -1,3 +1,5 @@
+All examples on this page can be written in vanilla JS, but it's less fun that way.
+
 ## Tables
 
 Tables consist of `Table`, `Row` and `Cell` components. Cells can have paragraphs or other tables in them. Assemble like so:
