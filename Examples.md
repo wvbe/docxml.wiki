@@ -219,7 +219,7 @@ Hyperlinks to other content in the same document need to point to either one of 
 ```tsx
 /** @jsx Docx.jsx */
 
-import Docx, { BookmarkRangeEnd, BookmarkRangeStart, Hyperlink, Paragraph, Section } from 'docxml';
+import Docx, { BookmarkRangeEnd, BookmarkRangeStart, Hyperlink, Paragraph, Section, Text } from 'docxml';
 
 const docx = Docx.fromNothing();
 
