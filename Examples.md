@@ -191,15 +191,59 @@ docx.toFile('headers-footers.docx');
 You can set either/both the `headers` and `footers` props as string reference to the header relationship, or as an object to specify different headers on the first, even and odd pages.
 
 ```tsx
-  <Section
-    headers={{
-      first: headerFirst,
-      even: headerEven,
-      odd: headerOdd,
-    }}
-  >
-    …
-  </Section>
+<Section
+  headers={{
+    first: headerFirst,
+    even: headerEven,
+    odd: headerOdd,
+  }}
+>
+  …
+</Section>
 ```
 
 When some of these specifications are missing the behavior that your text processor adopts [might get a little confusing;](http://officeopenxml.com/WPSectionFooterReference.php). If your `headers` or `footers` prop is simply the relationship reference (and not an object of them) then all first/even/odd headers are set to that reference, and the world is simple again.
+
+## Hyperlinks and bookmarks
+
+The `<Hyperlink>` component can be used to create clickable references to external sources (like an URL) or internal sources (like pointing to another section). Hyperlink text is styled by nesting the `<Text>` component in it.
+
+```tsx
+<Hyperlink url="http://google.com">
+  <Text color="blue" isUnderlined>Google</Text>
+</Hyperlink>
+```
+
+Hyperlinks to other content in the same document need to point to either one of the preset anchor names (such as `"_top"`) or to a bookmark. Bookmarks should be created through a helper method and placed into the document using `<BookmarkRangeStart>` and `<BookmarkRangeEnd>`:
+
+```tsx
+/** @jsx Docx.jsx */
+
+import Docx, { BookmarkRangeEnd, BookmarkRangeStart, Hyperlink, Paragraph, Section } from 'docxml';
+
+const docx = Docx.fromNothing();
+
+const bookmark = docx.bookmarks.create();
+
+docx.document.set([
+  <Section pageOrientation={'portrait'}>
+    <Paragraph>
+      <Hyperlink bookmark={bookmark}>
+        <Text>This is a cross-reference to the next section</Text>
+      </Hyperlink>
+    </Paragraph>
+  </Section>,
+  <Section pageOrientation={'landscape'}>
+    <BookmarkRangeStart bookmark={bookmark} />
+    <Paragraph>
+      <Hyperlink url="https://github.com/wvbe/docxml">
+        <Text>This is a hyperlink to external target "github.com/wvbe/docxml"</Text>
+      </Hyperlink>
+    </Paragraph>
+    <BookmarkRangeEnd bookmark={bookmark} />
+  </Section>,
+]);
+
+docx.toFile('hyperlinks.docx');
+
+```
