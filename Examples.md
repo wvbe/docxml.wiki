@@ -204,7 +204,7 @@ You can set either/both the `headers` and `footers` props as string reference to
 
 When some of these specifications are missing the behavior that your text processor adopts [might get a little confusing;](http://officeopenxml.com/WPSectionFooterReference.php). If your `headers` or `footers` prop is simply the relationship reference (and not an object of them) then all first/even/odd headers are set to that reference, and the world is simple again.
 
-## Hyperlinks and bookmarks
+## Hyperlinks & bookmarks
 
 The `<Hyperlink>` component can be used to create clickable references to external sources (like an URL) or internal sources (like pointing to another section). Hyperlink text is styled by nesting the `<Text>` component in it.
 
